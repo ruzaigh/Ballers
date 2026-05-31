@@ -1,0 +1,48 @@
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow-condensed/400.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; min-width: 0; }
+body {
+  background: #0b0c10;
+  color: #f1f5f9;
+  font-family: 'Barlow', sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+/* Custom utilities */
+.animate-slide-up {
+  animation: slideUp 0.25s ease-out;
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rank-up { animation: rankUp 2s ease-out forwards; }
+.rank-down { animation: rankDown 2s ease-out forwards; }
+@keyframes rankUp {
+  0%, 80% { color: #2dd4bf; }
+  100% { color: transparent; }
+}
+@keyframes rankDown {
+  0%, 80% { color: #f4a261; }
+  100% { color: transparent; }
+}
