@@ -1,0 +1,63 @@
+import { useState } from 'react';
+import { usePlayers } from './hooks/usePlayers';
+import { useSession } from './hooks/useSession';
+import { useGames } from './hooks/useGames';
+import { Header } from './components/layout/Header';
+import { TabBar } from './components/layout/TabBar';
+import { PageWrapper } from './components/layout/PageWrapper';
+import PlayersTab from './components/players/PlayersTab';
+import SessionTab from './components/session/SessionTab';
+import PointsTab from './components/points/PointsTab';
+import LeaderboardTab from './components/leaderboard/LeaderboardTab';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('players');
+  const { games, pendingGames, scoredGames, addGame, saveScores } = useGames();
+  const { players, addPlayer, updatePlayer, removePlayer } = usePlayers(games);
+  const { session, toggleCheckIn, randomizeTeams, startManualDraft, assignToTeam, lockInGame } = useSession();
+
+  const handleLockIn = () => {
+    addGame({ teams: session.teams, players: session.checkedIn });
+    lockInGame();
+    setActiveTab('points');
+  };
+
+  return (
+    <div className="min-h-screen bg-bg">
+      <Header activeTab={activeTab} />
+      <PageWrapper>
+        {activeTab === 'players' && (
+          <PlayersTab
+            players={players}
+            onAdd={addPlayer}
+            onUpdate={updatePlayer}
+            onRemove={removePlayer}
+          />
+        )}
+        {activeTab === 'session' && (
+          <SessionTab
+            players={players}
+            session={session}
+            onToggle={toggleCheckIn}
+            onRandomize={randomizeTeams}
+            onManualDraft={startManualDraft}
+            onAssign={assignToTeam}
+            onLockIn={handleLockIn}
+          />
+        )}
+        {activeTab === 'points' && (
+          <PointsTab
+            pendingGames={pendingGames}
+            scoredGames={scoredGames}
+            players={players}
+            onSaveScores={saveScores}
+          />
+        )}
+        {activeTab === 'leaderboard' && (
+          <LeaderboardTab players={players} games={games} />
+        )}
+      </PageWrapper>
+      <TabBar activeTab={activeTab} onTabChange={setActiveTab} />
+    </div>
+  );
+}
