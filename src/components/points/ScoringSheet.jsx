@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Counter } from '../ui/Counter';
 import { Avatar } from '../ui/Avatar';
 import { Button } from '../ui/Button';
+import { TeamCard } from '../session/TeamCard';
 import { calcPoints } from '../../utils/points';
 
 /**
@@ -44,6 +45,13 @@ export function ScoringSheet({ game, players, onSave, onBack }) {
           <p className="text-xs text-white/40">{scoreEntries.length} players</p>
         </div>
       </div>
+
+      {(game.teamA?.length > 0 || game.teamB?.length > 0) && (
+        <div className="flex gap-3 mb-5">
+          <TeamCard team="A" playerIds={game.teamA ?? []} allPlayers={players} />
+          <TeamCard team="B" playerIds={game.teamB ?? []} allPlayers={players} />
+        </div>
+      )}
 
       <div className="flex flex-col gap-3 mb-4">
         {scoreEntries.map(player => {
