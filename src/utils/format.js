@@ -16,3 +16,9 @@ export function formatRelativeDate(timestamp) {
 export function formatStat(n) {
   return n ?? 0;
 }
+
+export function formatCurrency(amount) {
+  const n = amount ?? 0;
+  const sign = n < 0 ? '-' : '';
+  return `${sign}R${Math.abs(n).toFixed(2)}`;
+}

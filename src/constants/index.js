@@ -20,4 +20,5 @@ export const STORAGE_KEYS = {
   players: 'sqm_players',
   session: 'sqm_session',
   games: 'sqm_games',
+  ledger: 'sqm_ledger',
 };
