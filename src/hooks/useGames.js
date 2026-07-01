@@ -25,8 +25,14 @@ export function useGames() {
     ));
   }, [setGames]);
 
+  const savePayments = useCallback((gameId, payments, cost) => {
+    setGames(prev => prev.map(g =>
+      g.id === gameId ? { ...g, payments, cost, settled: true } : g
+    ));
+  }, [setGames]);
+
   const pendingGames = games.filter(g => !g.scored);
   const scoredGames = games.filter(g => g.scored);
 
-  return { games, pendingGames, scoredGames, addGame, saveScores };
+  return { games, pendingGames, scoredGames, addGame, saveScores, savePayments };
 }

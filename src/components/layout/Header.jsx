@@ -7,6 +7,7 @@ export function Header({ activeTab }) {
     session: 'Session',
     points: 'Points',
     leaderboard: 'Leaderboard',
+    pot: 'Pot',
   };
 
   return (
