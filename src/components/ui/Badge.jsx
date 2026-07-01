@@ -12,7 +12,7 @@ export function Badge({ label, variant = 'position', color }) {
     );
   }
   if (variant === 'status') {
-    const isPending = label === 'Pending';
+    const isPending = label === 'Pending' || label === 'Unpaid' || label === 'Partial';
     return (
       <span className={`px-2 py-0.5 rounded text-xs font-condensed font-semibold ${
         isPending ? 'bg-orange/20 text-orange border border-orange/30' : 'bg-teal/20 text-teal border border-teal/30'

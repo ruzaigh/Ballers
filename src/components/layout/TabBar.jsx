@@ -3,6 +3,7 @@ const TABS = [
   { id: 'session', icon: '📋', label: 'Session' },
   { id: 'points', icon: '🎯', label: 'Points' },
   { id: 'leaderboard', icon: '🏆', label: 'Board' },
+  { id: 'pot', icon: '💰', label: 'Pot' },
 ];
 
 /**
@@ -11,7 +12,7 @@ const TABS = [
 export function TabBar({ activeTab, onTabChange }) {
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#0f1015]/95 backdrop-blur-md border-t border-white/[0.06] pb-safe">
-      <div className="grid grid-cols-4 h-16">
+      <div className="grid grid-cols-5 h-16">
         {TABS.map(tab => {
           const active = activeTab === tab.id;
           return (

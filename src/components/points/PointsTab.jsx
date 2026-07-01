@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { GameRow } from './GameRow';
 import { ScoringSheet } from './ScoringSheet';
+import { PaymentSheet } from './PaymentSheet';
 import { EmptyState } from '../ui/EmptyState';
 
 /**
- * @param {{ pendingGames: object[], scoredGames: object[], players: object[], onSaveScores: Function }} props
+ * @param {{ pendingGames: object[], scoredGames: object[], players: object[], onSaveScores: Function, onSavePayments: Function }} props
  */
-export default function PointsTab({ pendingGames, scoredGames, players, onSaveScores }) {
+export default function PointsTab({ pendingGames, scoredGames, players, onSaveScores, onSavePayments }) {
   const [activeGame, setActiveGame] = useState(null);
+  const [paymentGame, setPaymentGame] = useState(null);
 
   if (activeGame) {
     return (
@@ -19,6 +21,20 @@ export default function PointsTab({ pendingGames, scoredGames, players, onSaveSc
           setActiveGame(null);
         }}
         onBack={() => setActiveGame(null)}
+      />
+    );
+  }
+
+  if (paymentGame) {
+    return (
+      <PaymentSheet
+        game={paymentGame}
+        players={players}
+        onSave={(payments, cost) => {
+          onSavePayments(paymentGame, payments, cost);
+          setPaymentGame(null);
+        }}
+        onBack={() => setPaymentGame(null)}
       />
     );
   }
@@ -42,7 +58,7 @@ export default function PointsTab({ pendingGames, scoredGames, players, onSaveSc
               </h2>
               <div className="flex flex-col gap-2">
                 {pendingGames.map(game => (
-                  <GameRow key={game.id} game={game} players={players} onScore={setActiveGame} />
+                  <GameRow key={game.id} game={game} players={players} onScore={setActiveGame} onPayments={setPaymentGame} />
                 ))}
               </div>
             </div>
@@ -54,7 +70,7 @@ export default function PointsTab({ pendingGames, scoredGames, players, onSaveSc
               </h2>
               <div className="flex flex-col gap-2">
                 {scoredGames.map(game => (
-                  <GameRow key={game.id} game={game} players={players} onScore={setActiveGame} />
+                  <GameRow key={game.id} game={game} players={players} onScore={setActiveGame} onPayments={setPaymentGame} />
                 ))}
               </div>
             </div>
