@@ -1,16 +1,34 @@
-# React + Vite
+# Squad Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Manage a weekly football squad: players, sessions, teams, points and the money pot.
+React + Vite PWA, deployed to GitHub Pages on every push to `main`.
 
-Currently, two official plugins are available:
+Data is stored in Firestore per account, so it follows you to any device you sign in on.
+It works offline and syncs when there is signal.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Firebase setup (once)
 
-## React Compiler
+Until this is done the app runs as before: no login, data in this browser only.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Create a project at <https://console.firebase.google.com>. The free Spark plan is enough.
+2. **Authentication → Sign-in method**: enable **Email/Password**.
+3. **Firestore Database → Create database**, in production mode.
+4. **Firestore Database → Rules**: replace what's there with the contents of
+   [`firestore.rules`](firestore.rules) and publish. These rules are what keep each account's data private.
+5. **Project settings → Your apps**: add a Web app. In the GitHub repo, go to
+   **Settings → Secrets and variables → Actions** and add these repository secrets from its config:
+   `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`.
+   For local development, put the same names in a `.env.local` file, which git ignores.
 
-## Expanding the ESLint configuration
+The first time you sign in, a squad already saved on that device is uploaded to your account.
+Sign in first on the device that has your real data. If the account already has a squad,
+the app asks which one to keep.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Development
+
+```sh
+npm install
+npm run dev            # uses .env.local
+npm run emulators      # local Auth + Firestore (needs a recent Java JDK)
+npm run dev:emulator   # the app against those emulators
+```

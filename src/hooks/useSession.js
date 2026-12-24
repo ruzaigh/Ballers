@@ -1,16 +1,9 @@
 import { useCallback } from 'react';
-import { useLocalStorage } from './useLocalStorage';
-import { STORAGE_KEYS } from '../constants';
-
-const DEFAULT_SESSION = {
-  checkedIn: [],
-  teams: { A: [], B: [] },
-  mode: 'none',
-  history: [],
-};
+import { useSquadState } from './useSquadState';
+import { DEFAULT_SESSION } from '../constants';
 
 export function useSession() {
-  const [session, setSession] = useLocalStorage(STORAGE_KEYS.session, DEFAULT_SESSION);
+  const [session, setSession] = useSquadState('session');
 
   const toggleCheckIn = useCallback((playerId) => {
     setSession(prev => ({
@@ -57,7 +50,7 @@ export function useSession() {
     });
   }, [setSession]);
 
-  const lockInGame = useCallback((players) => {
+  const lockInGame = useCallback(() => {
     setSession(prev => {
       const record = {
         id: crypto.randomUUID(),

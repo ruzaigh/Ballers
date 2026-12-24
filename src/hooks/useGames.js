@@ -1,9 +1,8 @@
 import { useCallback } from 'react';
-import { useLocalStorage } from './useLocalStorage';
-import { STORAGE_KEYS } from '../constants';
+import { useSquadState } from './useSquadState';
 
 export function useGames() {
-  const [games, setGames] = useLocalStorage(STORAGE_KEYS.games, []);
+  const [games, setGames] = useSquadState('games');
 
   const addGame = useCallback((sessionRecord) => {
     const game = {

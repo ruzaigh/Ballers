@@ -1,10 +1,9 @@
 import { useCallback } from 'react';
-import { useLocalStorage } from './useLocalStorage';
-import { STORAGE_KEYS } from '../constants';
+import { useSquadState } from './useSquadState';
 import { getPlayerTotals } from '../utils/points';
 
 export function usePlayers(games = []) {
-  const [players, setPlayers] = useLocalStorage(STORAGE_KEYS.players, []);
+  const [players, setPlayers] = useSquadState('players');
 
   const addPlayer = useCallback((name, position) => {
     const player = {
