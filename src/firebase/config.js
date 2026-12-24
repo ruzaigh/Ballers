@@ -1,11 +1,11 @@
-// Paste the values from Firebase console → Project settings → Your apps → Web app.
-// These identify the project and are safe to commit: access to data is controlled
-// by firestore.rules, not by keeping this secret.
+// Values come from GitHub Actions secrets when deploying, and from .env.local (not committed)
+// in development. They still end up in the published JavaScript, as every Firebase web app's
+// do, so what protects the data is firestore.rules.
 const projectConfig = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  appId: '',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
 // `npm run dev:emulator` runs against local Firebase emulators instead.
