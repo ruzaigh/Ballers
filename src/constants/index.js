@@ -22,3 +22,10 @@ export const STORAGE_KEYS = {
   games: 'sqm_games',
   ledger: 'sqm_ledger',
 };
+
+export const DEFAULT_SESSION = {
+  checkedIn: [],
+  teams: { A: [], B: [] },
+  mode: 'none',
+  history: [],
+};

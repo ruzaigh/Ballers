@@ -1,9 +1,8 @@
 import { useCallback } from 'react';
-import { useLocalStorage } from './useLocalStorage';
-import { STORAGE_KEYS } from '../constants';
+import { useSquadState } from './useSquadState';
 
 export function useLedger() {
-  const [transactions, setTransactions] = useLocalStorage(STORAGE_KEYS.ledger, []);
+  const [transactions, setTransactions] = useSquadState('ledger');
 
   const addAdjustment = useCallback((description, amount) => {
     setTransactions(prev => [
@@ -16,13 +15,14 @@ export function useLedger() {
     setTransactions(prev => {
       const filtered = prev.filter(t => t.gameId !== game.id);
       const now = Date.now();
+      // Ids derive from the game so settling it on two devices can't count it twice.
       const newTx = [];
 
       for (const [playerId, entry] of Object.entries(payments ?? {})) {
         if (entry?.paid && entry.amount > 0) {
           const player = players.find(p => p.id === playerId);
           newTx.push({
-            id: crypto.randomUUID(),
+            id: `${game.id}_${playerId}`,
             date: now,
             type: 'payment',
             amount: entry.amount,
@@ -35,7 +35,7 @@ export function useLedger() {
 
       if (cost > 0) {
         newTx.push({
-          id: crypto.randomUUID(),
+          id: `${game.id}_cost`,
           date: now,
           type: 'cost',
           amount: -cost,

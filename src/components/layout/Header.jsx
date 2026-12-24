@@ -1,7 +1,7 @@
 /**
- * @param {{ activeTab: string }} props
+ * @param {{ activeTab: string, children?: React.ReactNode }} props
  */
-export function Header({ activeTab }) {
+export function Header({ activeTab, children }) {
   const titles = {
     players: 'Squad',
     session: 'Session',
@@ -24,6 +24,7 @@ export function Header({ activeTab }) {
             Squad Manager
           </p>
         </div>
+        {children}
       </div>
     </header>
   );
